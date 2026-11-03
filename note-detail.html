@@ -48,7 +48,7 @@
             </div>
         </aside>
 
-        <!-- MAIN -->
+        <!-- MAIN PAGE -->
         <div class="main">
 
             <!-- Top bar -->
@@ -103,7 +103,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Note + right column -->
+                <!-- 2. Note and right column -->
                 <div class="note-layout">
 
                     <article class="note-sheet">
@@ -143,22 +143,14 @@
                         </section>
 
                         <!-- The basic idea -->
-                        <section class="note-section" id="basic-idea">
-                            <h2 class="note-section__title">
+                        <section class="callout" id="basic-idea">
+                            <h2 class="callout__title">
                                 <img src="Icons/main-chat/div2/basic-idea.svg" alt="">
                                 The basic idea
                             </h2>
-                            <p class="note-text">Think of a neural network as a system that learns from examples instead of following only a fixed list of rules. During training, it adjusts internal parameters to improve its predictions.</p>
-
-                            <div class="callout">
-                                <span class="callout__icon">
-                                    <img src="Icons/main-chat/div2/basic-idea.svg" alt="">
-                                </span>
-                                <div>
-                                    <h3 class="callout__title">Human Intuition Metaphor</h3>
-                                    <p class="callout__text">Just like a child learns what a bicycle is after looking at twenty different models—rather than memorizing a blueprint—a neural network captures subtle characteristics from thousands of observations.</p>
-                                </div>
-                            </div>
+                            <p class="callout__text">
+                            Think of how a child learns what a dog looks like. You don't hand them a checklist of mathematical rules about fur texture or ear dimensions; you show them thousands of pictures of dogs. Over time, their brain naturally isolates the recurring signals. A neural network does exactly the same mathematically through layered pattern recognition.
+                            </p>
                         </section>
 
                         <!-- How it works -->
@@ -201,25 +193,11 @@
                         <section class="note-section" id="example">
                             <h2 class="note-section__title">A simple example</h2>
                             <p class="note-text">A model trained on many labeled pictures of cats and dogs can learn visual patterns that help it classify a new picture. Early layers isolate basic edges and colors, intermediate layers discern ear geometry or whisker lines, and subsequent layers assemble these into a cohesive classification.</p>
-
-                            <div class="info-grid">
-                                <div class="info-box">
-                                    <h3 class="info-box__title">Image Input</h3>
-                                    <p class="info-box__text">Unseen photo feed with variable lighting, angle variations, and background noise.</p>
-                                    <p class="info-box__foot"><span>Resolution: 256×256</span> <strong>3 Color Channels</strong></p>
-                                </div>
-                                <div class="info-box">
-                                    <h3 class="info-box__title">Calculated Inference</h3>
-                                    <p class="info-box__text">The network activates feline pattern filters with 0.94 probability weight.</p>
-                                    <p class="info-box__foot"><span>Confidence Level</span> <strong>94.2% Cat</strong></p>
-                                </div>
-                            </div>
                         </section>
 
                         <!-- Key takeaways -->
                         <section class="note-section" id="takeaways">
                             <h2 class="note-section__title">
-                                <img src="Icons/main-chat/div2/keys.svg" alt="">
                                 Key takeaways
                             </h2>
 
