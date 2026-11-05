@@ -19,59 +19,16 @@
     <div class="app">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a class="sidebar__brand" href="chat.html">
-                <img class="sidebar__logo" src="icons/logo.svg" alt="">
-                <span class="sidebar__brand-name">Knovera</span>
-            </a>
-
-            <a class="btn-new-chat" href="chat.html">
-                <img src="Icons/Navbar/plus.svg" alt="">
-                New Chat
-            </a>
-
-            <nav aria-label="Main menu">
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="notes.html"><img src="Icons/Navbar/saved.svg" alt=""><span>Saved Notes</span></a></li>
-                    <li><a class="sidebar-link is-active" href="quizzes.html" aria-current="page"><img src="Icons/Navbar/quiz.svg" alt=""><span>Quizzes</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/setting.svg" alt=""><span>Settings</span></a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-recent">
-                <p class="sidebar-recent__label">Recent</p>
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Understanding Neural Networks</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Introduction to PHP</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>How APIs Work</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Database Normalization</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Machine Learning Basics</span></a></li>
-                </ul>
-            </div>
-        </aside>
+        <?php require __DIR__ . '/includes/sidebar.php'; ?>
 
         <!-- MAIN PAGE -->
         <div class="main">
 
             <!-- Top bar -->
-            <header class="topbar">
-                <p class="breadcrumb">
-                    Workspace <span class="breadcrumb__sep">/</span> Notes &amp; Quizzes
-                </p>
-
-                <div class="topbar__actions">
-                    <label class="search">
-                        <img src="icons/search-bar/search.svg" alt="">
-                        <input type="search" placeholder="Search notes &amp; chats...">
-                    </label>
-                    <button class="icon-btn" type="button" aria-label="Notifications">
-                        <img src="icons/search-bar/noti.svg" alt="">
-                    </button>
-                    <span class="avatar" aria-label="Your profile">
-                        <img src="icons/search-bar/profile.svg" alt="">
-                    </span>
-                </div>
-            </header>
+            <?php
+            $pageTitle = 'Knovera / Quizzes';
+            require __DIR__ . '/includes/topbar.php';
+            ?>
 
             <!-- Page content -->
             <main class="quiz-content">
@@ -79,14 +36,11 @@
                 <!-- 1. Page header -->
                 <section class="quiz-header">
                     <div>
-                        <p class="quiz-crumb">
-                            Knovera <span class="quiz-crumb__sep">/</span> <span>Quizzes</span>
-                        </p>
                         <h1 class="quiz-title">Test what you know</h1>
-                        <p class="quiz-subtitle">Choose a topic from your notes, pick a suggested subject, or generate a tailored practice quiz with adaptive difficulty.</p>
+                        <p class="quiz-subtitle">Choose a topic from your notes, or generate a tailored practice quiz with adaptive difficulty.</p>
                     </div>
 
-                    <a class="btn-primary-sm" href="chat.html">
+                    <a class="btn-primary-sm" href="chat.php">
                         <img src="Icons/Navbar/plus.svg" alt="">
                         Learn something new
                     </a>
@@ -158,7 +112,7 @@
                             <span>Last score: <strong>80% (Proficient)</strong></span>
                             <span class="quiz-card__time"><img src="Icons/actual-note/time.svg" alt="">5 mins</span>
                         </div>
-                        <a class="card-btn card-btn--light" href="quiz.html">
+                        <a class="card-btn card-btn--light" href="quiz.php">
                             Retake Quiz <img src="Icons/main-chat/div3/reload.svg" alt="">
                         </a>
                     </article>
@@ -176,7 +130,7 @@
                             <span>Last score: <strong>90% (Mastered)</strong></span>
                             <span class="quiz-card__time"><img src="Icons/saved-notes/div2/when-save.svg" alt="">Oct 18</span>
                         </div>
-                        <a class="card-btn card-btn--light" href="quiz.html">
+                        <a class="card-btn card-btn--light" href="quiz.php">
                             Retake Quiz <img src="Icons/main-chat/div3/reload.svg" alt="">
                         </a>
                     </article>
@@ -194,7 +148,7 @@
                             <span>Last score: <strong>100% (Perfect)</strong></span>
                             <span class="quiz-card__time"><img src="Icons/saved-notes/div2/when-save.svg" alt="">Oct 16</span>
                         </div>
-                        <a class="card-btn card-btn--light" href="quiz.html">
+                        <a class="card-btn card-btn--light" href="quiz.php">
                             Retake Quiz <img src="Icons/main-chat/div3/reload.svg" alt="">
                         </a>
                     </article>
@@ -213,7 +167,7 @@
                             <span>Status: <strong class="is-progress">In Progress (3/8)</strong></span>
                             <span class="paused-badge">PAUSED</span>
                         </div>
-                        <a class="card-btn card-btn--plum" href="quiz.html">
+                        <a class="card-btn card-btn--plum" href="quiz.php">
                             Resume Quiz <img src="icons/chat-interface/div3/arrow1.svg" alt="">
                         </a>
                     </article>
@@ -232,7 +186,7 @@
                             <span>Status: <strong>Not taken yet</strong></span>
                             <span class="quiz-card__time"><img src="Icons/actual-note/time.svg" alt="">Est. 8 mins</span>
                         </div>
-                        <a class="card-btn card-btn--primary" href="quiz.html">
+                        <a class="card-btn card-btn--primary" href="quiz.php">
                             Start Quiz <img src="icons/chat-interface/div3/arrow1.svg" alt="">
                         </a>
                     </article>
@@ -250,7 +204,7 @@
                             <span>Status: <strong>Not taken yet</strong></span>
                             <span class="quiz-card__time"><img src="Icons/actual-note/time.svg" alt="">Est. 6 mins</span>
                         </div>
-                        <a class="card-btn card-btn--primary" href="quiz.html">
+                        <a class="card-btn card-btn--primary" href="quiz.php">
                             Start Quiz <img src="icons/chat-interface/div3/arrow1.svg" alt="">
                         </a>
                     </article>

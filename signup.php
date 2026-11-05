@@ -16,7 +16,7 @@
 <body class="auth-page">
 
     <header class="auth-header">
-        <a class="back-link" href="chat.html">
+        <a class="back-link" href="chat.php">
             <img class="back-link__icon" src="icons/login-sign%20up/arrow.svg" alt="">
             Home page
         </a>
@@ -106,7 +106,7 @@
             </form>
 
             <p class="auth-switch">
-                Already have an account? <a href="login.html">Log In</a>
+                Already have an account? <a href="login.php">Log In</a>
             </p>
 
         </section>

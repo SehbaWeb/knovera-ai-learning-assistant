@@ -17,59 +17,16 @@
     <div class="app">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a class="sidebar__brand" href="chat.html">
-                <img class="sidebar__logo" src="icons/logo.svg" alt="">
-                <span class="sidebar__brand-name">Knovera</span>
-            </a>
-
-            <a class="btn-new-chat" href="chat.html">
-                <img src="Icons/Navbar/plus.svg" alt="">
-                New Chat
-            </a>
-
-            <nav aria-label="Main menu">
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link is-active" href="notes.html" aria-current="page"><img src="Icons/Navbar/saved.svg" alt=""><span>Saved Notes</span></a></li>
-                    <li><a class="sidebar-link" href="quizzes.html"><img src="Icons/Navbar/quiz.svg" alt=""><span>Quizzes</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/setting.svg" alt=""><span>Settings</span></a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-recent">
-                <p class="sidebar-recent__label">Recent</p>
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Understanding Neural Networks</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Introduction to PHP</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>How APIs Work</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Database Normalization</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Machine Learning Basics</span></a></li>
-                </ul>
-            </div>
-        </aside>
+        <?php require __DIR__ . '/includes/sidebar.php'; ?>
 
         <!-- MAIN PAGE-->
         <div class="main">
 
             <!-- Top bar -->
-            <header class="topbar">
-                <p class="breadcrumb">
-                    Workspace <span class="breadcrumb__sep">/</span> Notes &amp; Quizzes
-                </p>
-
-                <div class="topbar__actions">
-                    <label class="search">
-                        <img src="icons/search-bar/search.svg" alt="">
-                        <input type="search" placeholder="Search notes &amp; chats...">
-                    </label>
-                    <button class="icon-btn" type="button" aria-label="Notifications">
-                        <img src="icons/search-bar/noti.svg" alt="">
-                    </button>
-                    <span class="avatar" aria-label="Your profile">
-                        <img src="icons/search-bar/profile.svg" alt="">
-                    </span>
-                </div>
-            </header>
+            <?php
+            $pageTitle = 'Knovera / Notes';
+            require __DIR__ . '/includes/topbar.php';
+            ?>
 
             <!-- Page content -->
             <main class="notes-content">
@@ -77,14 +34,11 @@
                 <!-- 1. Page header -->
                 <section class="notes-header">
                     <div>
-                        <p class="notes-crumb">
-                            Knovera <span class="notes-crumb__sep">/</span> <strong>Saved Notes</strong>
-                        </p>
                         <h1 class="notes-title">Your knowledge, all in one place</h1>
                         <p class="notes-subtitle">Revisit the ideas you've saved and keep building your knowledge.</p>
                     </div>
 
-                    <a class="btn-primary-sm" href="chat.html">
+                    <a class="btn-primary-sm" href="chat.php">
                         <img src="Icons/Navbar/plus.svg" alt="">
                         Learn something new
                     </a>
@@ -168,7 +122,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 20, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -191,7 +145,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 18, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -214,7 +168,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 15, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -237,7 +191,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 12, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -260,7 +214,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 10, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -283,7 +237,7 @@
                                 <img src="Icons/saved-notes/div2/when-save.svg" alt="">
                                 Saved on Oct 08, 2026
                             </span>
-                            <a class="note-card__open" href="note-detail.html">
+                            <a class="note-card__open" href="note-detail.php">
                                 Open note
                                 <img src="icons/chat-interface/div4/sarrow.svg" alt="">
                             </a>
@@ -304,7 +258,7 @@
                         </div>
                     </div>
 
-                    <a class="btn-tinted-sm" href="quiz.html">
+                    <a class="btn-tinted-sm" href="quiz.php">
                         Generate Quiz from Notes
                     </a>
                 </section>

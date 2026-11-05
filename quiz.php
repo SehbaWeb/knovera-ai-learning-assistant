@@ -17,59 +17,16 @@
     <div class="app">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a class="sidebar__brand" href="chat.html">
-                <img class="sidebar__logo" src="icons/logo.svg" alt="">
-                <span class="sidebar__brand-name">Knovera</span>
-            </a>
-
-            <a class="btn-new-chat" href="chat.html">
-                <img src="Icons/Navbar/plus.svg" alt="">
-                New Chat
-            </a>
-
-            <nav aria-label="Main menu">
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="notes.html"><img src="Icons/Navbar/saved.svg" alt=""><span>Saved Notes</span></a></li>
-                    <li><a class="sidebar-link is-active" href="quizzes.html" aria-current="page"><img src="Icons/Navbar/quiz.svg" alt=""><span>Quizzes</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/setting.svg" alt=""><span>Settings</span></a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-recent">
-                <p class="sidebar-recent__label">Recent</p>
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Understanding Neural Networks</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Introduction to PHP</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>How APIs Work</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Database Normalization</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Machine Learning Basics</span></a></li>
-                </ul>
-            </div>
-        </aside>
+        <?php require __DIR__ . '/includes/sidebar.php'; ?>
 
         <!-- MAIN PAGE -->
         <div class="main">
 
             <!-- Top bar -->
-            <header class="topbar">
-                <p class="breadcrumb">
-                    Workspace <span class="breadcrumb__sep">/</span> Notes &amp; Quizzes
-                </p>
-
-                <div class="topbar__actions">
-                    <label class="search">
-                        <img src="icons/search-bar/search.svg" alt="">
-                        <input type="search" placeholder="Search notes &amp; chats...">
-                    </label>
-                    <button class="icon-btn" type="button" aria-label="Notifications">
-                        <img src="icons/search-bar/noti.svg" alt="">
-                    </button>
-                    <span class="avatar" aria-label="Your profile">
-                        <img src="icons/search-bar/profile.svg" alt="">
-                    </span>
-                </div>
-            </header>
+            <?php
+            $pageTitle = 'Knovera / Quizzes';
+            require __DIR__ . '/includes/topbar.php';
+            ?>
 
             <!-- Page content -->
             <main class="quiz-content">
@@ -77,14 +34,11 @@
                 <!-- 1. Page header -->
                 <section class="quiz-header">
                     <div>
-                        <p class="quiz-crumb">
-                            Knovera <span class="quiz-crumb__sep">/</span> <span>Quizzes</span>
-                        </p>
                         <h1 class="quiz-title">Test what you know</h1>
                         <p class="quiz-subtitle">Turn what you've learned into lasting knowledge.</p>
                     </div>
 
-                    <a class="btn-primary-sm" href="chat.html">
+                    <a class="btn-primary-sm" href="chat.php">
                         <img src="Icons/Navbar/plus.svg" alt="">
                         Create a new quiz
                     </a>
@@ -97,7 +51,7 @@
                     <section class="progress-card">
                         <div class="progress-card__top">
                             <h2 class="progress-card__name">Understanding Neural Networks</h2>
-                            <a class="exit-link" href="quizzes.html">Exit quiz &times;</a>
+                            <a class="exit-link" href="quizzes.php">Exit quiz &times;</a>
                         </div>
 
                         <div class="progress-card__info">

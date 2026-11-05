@@ -24,22 +24,6 @@
     white-space: nowrap;
 }
 
-.quiz-crumb {
-    font-size: var(--fs-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-}
-
-.quiz-crumb span {
-    color: var(--color-primary);
-}
-
-.quiz-crumb__sep {
-    margin: 0 6px;
-    color: var(--color-text-soft);
-}
-
 .quiz-title {
     margin-top: var(--space-8);
     font-size: var(--fs-xl);

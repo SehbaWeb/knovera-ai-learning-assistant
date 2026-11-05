@@ -17,59 +17,16 @@
     <div class="app">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a class="sidebar__brand" href="chat.html">
-                <img class="sidebar__logo" src="icons/logo.svg" alt="">
-                <span class="sidebar__brand-name">Knovera</span>
-            </a>
-
-            <a class="btn-new-chat" href="chat.html">
-                <img src="Icons/Navbar/plus.svg" alt="">
-                New Chat
-            </a>
-
-            <nav aria-label="Main menu">
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link is-active" href="notes.html" aria-current="page"><img src="Icons/Navbar/saved.svg" alt=""><span>Saved Notes</span></a></li>
-                    <li><a class="sidebar-link" href="quizzes.html"><img src="Icons/Navbar/quiz.svg" alt=""><span>Quizzes</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/setting.svg" alt=""><span>Settings</span></a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-recent">
-                <p class="sidebar-recent__label">Recent</p>
-                <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Understanding Neural Networks</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Introduction to PHP</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>How APIs Work</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Database Normalization</span></a></li>
-                    <li><a class="sidebar-link" href="#"><img src="Icons/Navbar/recent.svg" alt=""><span>Machine Learning Basics</span></a></li>
-                </ul>
-            </div>
-        </aside>
+        <?php require __DIR__ . '/includes/sidebar.php'; ?>
 
         <!-- MAIN PAGE -->
         <div class="main">
 
             <!-- Top bar -->
-            <header class="topbar">
-                <p class="breadcrumb">
-                    Workspace <span class="breadcrumb__sep">/</span> Notes &amp; Quizzes
-                </p>
-
-                <div class="topbar__actions">
-                    <label class="search">
-                        <img src="icons/search-bar/search.svg" alt="">
-                        <input type="search" placeholder="Search notes &amp; chats...">
-                    </label>
-                    <button class="icon-btn" type="button" aria-label="Notifications">
-                        <img src="icons/search-bar/noti.svg" alt="">
-                    </button>
-                    <span class="avatar" aria-label="Your profile">
-                        <img src="icons/search-bar/profile.svg" alt="">
-                    </span>
-                </div>
-            </header>
+            <?php
+            $pageTitle = 'Knovera / Notes';
+            require __DIR__ . '/includes/topbar.php';
+            ?>
 
             <!-- Page content -->
             <main class="note-page">
@@ -77,14 +34,9 @@
                 <!-- 1. Header row -->
                 <div class="note-top">
                     <div>
-                        <p class="note-crumb">
-                            Knovera <span class="note-crumb__sep">/</span>
-                            Saved Notes <span class="note-crumb__sep">/</span>
-                            <strong>Understanding Neural Networks</strong>
-                        </p>
-                        <a class="note-back" href="notes.html">
+                        <a class="note-back" href="notes.php">
                             <img src="icons/login-sign%20up/arrow.svg" alt="">
-                            Back to Saved Notes
+                            Back to Notes
                         </a>
                     </div>
 
@@ -96,7 +48,7 @@
                         <button class="nd-btn nd-btn--light nd-btn--icon" type="button" aria-label="Copy note">
                             <img src="Icons/main-chat/div1/copy.svg" alt="">
                         </button>
-                        <a class="nd-btn nd-btn--primary" href="quiz.html">
+                        <a class="nd-btn nd-btn--primary" href="quiz.php">
                             <img src="Icons/main-chat/div3/create.svg" alt="">
                             Create quiz
                         </a>
@@ -219,11 +171,11 @@
 
                         <!-- Bottom buttons -->
                         <div class="note-foot">
-                            <a class="note-back" href="notes.html">
+                            <a class="note-back" href="notes.php">
                                 <img src="icons/login-sign%20up/arrow.svg" alt="">
-                                Back to Saved Notes
+                                Back to Notes
                             </a>
-                            <a class="nd-btn nd-btn--primary nd-btn--lg" href="quiz.html">
+                            <a class="nd-btn nd-btn--primary nd-btn--lg" href="quiz.php">
                                 <img src="Icons/main-chat/div3/create.svg" alt="">
                                 Create quiz from this note
                             </a>

@@ -17,21 +17,6 @@
     gap: var(--space-16);
 }
 
-.note-crumb {
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-}
-
-.note-crumb strong {
-    font-weight: 500;
-    color: var(--color-text);
-}
-
-.note-crumb__sep {
-    margin: 0 6px;
-    color: var(--color-text-soft);
-}
-
 .note-back {
     display: inline-flex;
     align-items: center;
