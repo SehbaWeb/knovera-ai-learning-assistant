@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/includes/auth-check.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

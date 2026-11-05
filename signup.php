@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/php/session.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,9 +42,22 @@
                 <p class="auth-intro__text">Learn new concepts, create smart notes, and test your knowledge with AI.</p>
             </div>
 
-            <div id="formMessage" class="form-message" role="alert"></div>
+            <div id="formMessage" class="form-message" role="alert">
+                <?php
+                if (!empty($_SESSION['auth_error'])) {
+                    echo htmlspecialchars($_SESSION['auth_error']);
+                    unset($_SESSION['auth_error']);
+                }
+                ?>
+            </div>
 
-            <form id="signupForm" class="auth-form" action="php/signup.php" method="POST">
+            <form id="signupForm" class="auth-form" action="php/register.php" method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"
+                >
 
                 <div class="form-group">
                     <label class="form-label" for="name">Full name</label>

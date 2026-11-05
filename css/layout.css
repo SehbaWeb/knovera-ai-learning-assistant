@@ -249,6 +249,66 @@
     height: 16px;
 }
 
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.profile-dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile-dropdown__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 190px;
+    padding: 8px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E6F0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(21, 26, 45, 0.12);
+    z-index: 1000;
+}
+
+.profile-dropdown__menu form {
+    margin: 0;
+}
+
+.profile-dropdown__logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    color: #D95757;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-dropdown__logout {
+    background-color: transparent;
+}
+
+.profile-dropdown__logout:hover {
+    background-color: #FFE5E5;
+}
+
+.profile-dropdown__logout img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
 @media (max-width: 800px) {
     .sidebar {
         display: none;
