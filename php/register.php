@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $submittedToken = $_POST['csrf_token'] ?? '';
 
 if (
-    empty($submittedToken) ||
+    !is_string($submittedToken) ||
     !hash_equals($_SESSION['csrf_token'], $submittedToken)
 ) {
     $_SESSION['auth_error'] = 'Invalid request. Please try again.';
@@ -43,8 +43,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-if (strlen($password) < 8) {
-    $_SESSION['auth_error'] = 'Password must contain at least 8 characters.';
+if (strlen($password) < 8 || strlen($password) > 72) {
+    $_SESSION['auth_error'] = 'Password must contain between 8 and 72 characters.';
     header('Location: ../signup.php');
     exit;
 }
@@ -96,7 +96,6 @@ if ($stmt->execute()) {
 
     header('Location: ../login.php');
     exit;
-
 } else {
 
     $stmt->close();

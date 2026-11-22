@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $submittedToken = $_POST['csrf_token'] ?? '';
 
 if (
-    empty($submittedToken) ||
+    !is_string($submittedToken) ||
     !hash_equals($_SESSION['csrf_token'], $submittedToken)
 ) {
     $_SESSION['auth_error'] = 'Invalid request. Please try again.';
@@ -21,6 +21,12 @@ if (
 
 $email = strtolower(trim($_POST['email'] ?? ''));
 $password = $_POST['password'] ?? '';
+
+if (!is_string($password) || strlen($password) > 72) {
+    $_SESSION['auth_error'] = 'Incorrect email or password.';
+    header('Location: ../login.php');
+    exit;
+}
 
 if ($email === '' || $password === '') {
     $_SESSION['auth_error'] = 'Please enter your email and password.';
