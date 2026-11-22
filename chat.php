@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/auth-check.php';
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,8 +17,12 @@ require_once __DIR__ . '/includes/auth-check.php';
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/chat.css">
+
+    <meta name="csrf-token"
+        content="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
-<body>
+
+<body data-page="chat">
     <div class="app">
 
         <!-- SIDE BAR -->
@@ -92,7 +97,12 @@ require_once __DIR__ . '/includes/auth-check.php';
                 <!-- 3. Chat box -->
                 <section class="chat-section">
                     <div class="chat-box">
-                        <textarea class="chat-box__input" placeholder="Ask Knovera" aria-label="Ask Knovera"></textarea>
+                        <textarea
+                            class="chat-box__input"
+                            id="chatInput"
+                            placeholder="Ask Knovera"
+                            aria-label="Ask Knovera"
+                            maxlength="12000"></textarea>
 
                         <div class="chat-box__toolbar">
                             <div class="chat-box__tools">
@@ -108,7 +118,7 @@ require_once __DIR__ . '/includes/auth-check.php';
                                 </button>
                             </div>
 
-                            <button class="btn-generate" type="button">
+                            <button class="btn-generate" id="sendButton" type="button">
                                 Generate
                                 <img src="icons/chat-interface/div3/arrow1.svg" alt="">
                             </button>
@@ -131,7 +141,7 @@ require_once __DIR__ . '/includes/auth-check.php';
                         </a>
                     </div>
 
-                    <div class="recent-grid">
+                    <div class="recent-grid" id="recentConversations">
                         <a class="recent-card" href="#">
                             <span class="icon-box icon-box--blue">
                                 <img src="icons/chat-interface/div4/network.svg" alt="">
@@ -167,5 +177,12 @@ require_once __DIR__ . '/includes/auth-check.php';
             </main>
         </div>
     </div>
+
+    <script src="js/vendor/marked.umd.min.js" defer></script>
+    <script src="js/vendor/purify.min.js" defer></script>
+    <script src="js/answer-renderer.js" defer></script>
+    <script src="js/chat.js" defer></script>
+
 </body>
+
 </html>

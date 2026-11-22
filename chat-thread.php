@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/auth-check.php';
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,12 @@ require_once __DIR__ . '/includes/auth-check.php';
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/chat.css">
     <link rel="stylesheet" href="css/chat-thread.css">
+
+    <meta name="csrf-token"
+        content="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
-<body>
+
+<body data-page="thread">
     <div class="app">
 
         <!-- SIDEBAR -->
@@ -36,9 +41,9 @@ require_once __DIR__ . '/includes/auth-check.php';
             <!-- Page content -->
             <div class="thread-page">
 
-                <main class="thread">
+                <main class="thread" id="threadMessages">
 
-                    <p class="thread__time">Today • 10:42 AM</p>
+                    <p class="thread__time">Loading conversation...</p>
 
                     <!-- User message -->
                     <div class="user-message">
@@ -66,91 +71,31 @@ require_once __DIR__ . '/includes/auth-check.php';
 
                             <article class="answer-card">
 
-                                <!-- Topic Title -->
-                                <div class="answer-header">
-                                    <h1 class="answer-title">Understanding Neural Networks</h1>
-                                </div>
+                                <div class="ai-answer">
 
-                                <!-- Intro -->
-                                <p class="answer-text">A neural network is a computer system inspired by the way the human brain processes information. It learns patterns from examples and uses those patterns to make predictions or decisions.</p>
+                                    <h2>Understanding Neural Networks</h2>
 
-                                <!-- The basic idea -->
-                                <section class="callout">
-                                    <h2 class="callout__title">
-                                        <img src="Icons/main-chat/div2/basic-idea.svg" alt="">
-                                        The basic idea
-                                    </h2>
-                                    <p class="callout__text">Think of how a child learns what a dog looks like. You don't hand them a checklist of mathematical rules about fur texture or ear dimensions; you show them thousands of pictures of dogs. Over time, their brain naturally isolates the recurring signals. A neural network does exactly the same mathematically through layered pattern recognition.</p>
-                                </section>
+                                    <p>
+                                        A neural network is a computer system inspired by the human brain.
+                                        It learns patterns from examples and uses those patterns to make
+                                        predictions or decisions.
+                                    </p>
 
-                                <!-- How it works -->
-                                <section class="answer-section">
-                                    <div class="answer-section__header">
-                                        <h2 class="answer-section__title">How it works?</h2>
-                                    </div>
+                                    <h3>How do neural networks work?</h3>
 
-                                <ol class="note-steps">
+                                    <p>
+                                        Neural networks process information through connected layers.
+                                        Each layer identifies patterns and passes information to the
+                                        next layer.
+                                    </p>
 
-                                    <li class="note-step">
-                                        <span class="note-step__number">1</span>
-                                        <div>
-                                        <h3 class="note-step__title">Input data enters the network</h3>
-                                        <p class="note-step__text">Raw features—like pixel color values, audio waves, or sentences—are transformed into numeric matrices.</p>
-                                        </div>
-                                    </li>
-
-                                    <li class="note-step">
-                                        <span class="note-step__number">2</span>
-                                        <div>
-                                        <h3 class="note-step__title">Keep your existing step 2 heading here</h3>
-                                        <p class="note-step__text">Keep your existing step 2 paragraph here.</p>
-                                        </div>
-                                    </li>
-
-                                    <li class="note-step">
-                                        <span class="note-step__number">3</span>
-                                        <div>
-                                        <h3 class="note-step__title">Keep your existing step 3 heading here</h3>
-                                        <p class="note-step__text">Keep your existing step 3 paragraph here.</p>
-                                    </div>
-                                    </li>
-
-                                    <li class="note-step">
-                                    <span class="note-step__number">4</span>
-                                    <div>
-                                    <h3 class="note-step__title">Keep your existing step 4 heading here</h3>
-                                    <p class="note-step__text">Keep your existing step 4 paragraph here.</p>
-                                    </div>
-                                    </li>
-
-                                </ol>
-                                
-                                </section>
-
-                                <!-- A simple example -->
-                                <section class="answer-section">
-                                    <h2 class="answer-section__title">A simple example</h2>
-                                    <p class="answer-text">Imagine training an email spam filter. Words like <em>"urgent wire transfer"</em> or <em>"free lottery prize"</em> push weights toward <strong>Spam (1.0)</strong>, while sender familiarity and specific domain syntax push toward <strong>Legitimate (0.0)</strong>. After processing thousands of past emails, the network reliably evaluates incoming emails without needing manual rule reconfigurations.</p>
-                                </section>
-
-                                <!-- Key takeaways -->
-                                <section class="answer-section">
-                                    <h2 class="answer-section__title">Key takeaways</h2>
-                                    <ul class="takeaways">
-                                        <li class="takeaway">
-                                            <img src="Icons/main-chat/div2/keys.svg" alt="">
-                                            <span><strong>Empirical learning:</strong> Solves tasks through mathematical optimization rather than rigid step-by-step algorithms.</span>
-                                        </li>
-                                        <li class="takeaway">
-                                            <img src="Icons/main-chat/div2/keys.svg" alt="">
-                                            <span><strong>Hierarchical abstraction:</strong> Early layers detect basic edges or tokens; deeper layers detect complex composite semantics.</span>
-                                        </li>
-                                        <li class="takeaway">
-                                            <img src="Icons/main-chat/div2/keys.svg" alt="">
-                                            <span><strong>Continuous refinement:</strong> Backpropagation enables the network to iteratively improve accuracy as exposure to relevant training data grows.</span>
-                                        </li>
+                                    <ul>
+                                        <li>They receive input data.</li>
+                                        <li>They process the information.</li>
+                                        <li>They produce an output or prediction.</li>
                                     </ul>
-                                </section>
+
+                                </div>
 
                             </article>
 
@@ -196,7 +141,12 @@ require_once __DIR__ . '/includes/auth-check.php';
                 <div class="composer">
                     <div class="composer__inner">
                         <div class="chat-box">
-                            <textarea class="chat-box__input" placeholder="Ask Knovera" aria-label="Ask Knovera"></textarea>
+                            <textarea
+                                class="chat-box__input"
+                                id="chatInput"
+                                placeholder="Ask Knovera"
+                                aria-label="Ask Knovera"
+                                maxlength="12000"></textarea>
 
                             <div class="chat-box__toolbar">
                                 <div class="chat-box__tools">
@@ -212,7 +162,7 @@ require_once __DIR__ . '/includes/auth-check.php';
                                     </button>
                                 </div>
 
-                                <button class="btn-generate" type="button">
+                                <button class="btn-generate" id="sendButton" type="button">
                                     Generate
                                     <img src="icons/chat-interface/div3/arrow1.svg" alt="">
                                 </button>
@@ -229,5 +179,12 @@ require_once __DIR__ . '/includes/auth-check.php';
             </div>
         </div>
     </div>
+
+    <script src="js/vendor/marked.umd.min.js" defer></script>
+    <script src="js/vendor/purify.min.js" defer></script>
+    <script src="js/answer-renderer.js" defer></script>
+    <script src="js/chat.js" defer></script>
+
 </body>
+
 </html>

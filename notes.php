@@ -1,12 +1,47 @@
 <?php
+
 require_once __DIR__ . '/includes/auth-check.php';
+require_once __DIR__ . '/php/db.php';
+
+
+$userId = (int) $_SESSION['user_id'];
+
+$stmt = $conn->prepare(
+    'SELECT id, title, tag, summary, content, created_at
+     FROM learning_notes
+     WHERE user_id = ?
+     ORDER BY created_at DESC
+     LIMIT 100'
+);
+
+$stmt->bind_param('i', $userId);
+$stmt->execute();
+
+$notesResult = $stmt->get_result();
+$notes = [];
+
+while ($row = $notesResult->fetch_assoc()) {
+    $notes[] = $row;
+}
+
+$stmt->close();
+
+$totalNotes = count($notes);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="csrf-token"
+        content="<?= htmlspecialchars(
+                        $_SESSION['csrf_token'],
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ) ?>">
     <title>Saved Notes | Knovera</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +52,7 @@ require_once __DIR__ . '/includes/auth-check.php';
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/notes.css">
 </head>
+
 <body>
     <div class="app">
 
@@ -56,7 +92,7 @@ require_once __DIR__ . '/includes/auth-check.php';
                         </span>
                         <div class="stat__body">
                             <p class="stat__label">Total notes</p>
-                            <p class="stat__value">24 Entries</p>
+                            <p class="stat__value" id="totalNotesCount"><?= $totalNotes ?></p>
                         </div>
                     </div>
 
@@ -95,7 +131,11 @@ require_once __DIR__ . '/includes/auth-check.php';
                 <section class="filter-bar">
                     <label class="notes-search">
                         <img src="icons/search-bar/search.svg" alt="">
-                        <input type="search" placeholder="Search your notes…" aria-label="Search your notes">
+                        <input
+                            type="search"
+                            id="notesSearch"
+                            placeholder="Search your notes…"
+                            aria-label="Search your notes">
                     </label>
 
                     <div class="tabs">
@@ -110,143 +150,171 @@ require_once __DIR__ . '/includes/auth-check.php';
                 <!-- 4. Notes grid -->
                 <section class="notes-grid" aria-label="Saved notes">
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--blue">AI</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">Understanding Neural Networks</h2>
-                            <p class="note-card__text">Learn how artificial neural networks process data, identify patterns, and make predictions or decisions from examples.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 20, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                    <?php if (empty($notes)): ?>
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--purple">Backend</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">PHP and MySQL Basics</h2>
-                            <p class="note-card__text">A beginner-friendly overview of how PHP communicates with a MySQL database.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 18, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                        <p>You have not saved any notes yet.</p>
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--blue">Networking</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">How APIs Work</h2>
-                            <p class="note-card__text">Understand requests, responses, endpoints, and how applications talk to each other.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 15, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                    <?php else: ?>
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--pink">Database</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">Database Normalization</h2>
-                            <p class="note-card__text">Learn how organizing relational data can reduce duplication and improve consistency.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 12, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                        <?php foreach ($notes as $note): ?>
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--blue">AI</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">Introduction to Machine Learning</h2>
-                            <p class="note-card__text">Explore how models learn from examples to make predictions.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 10, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                            <article
+                                class="note-card"
+                                data-search="<?= htmlspecialchars(
+                                                    $note['title'] . ' ' . $note['tag'] . ' ' . $note['summary'],
+                                                    ENT_QUOTES,
+                                                    'UTF-8'
+                                                ) ?>">
 
-                    <article class="note-card">
-                        <div class="note-card__body">
-                            <div class="note-card__top">
-                                <span class="tag tag--mint">Frontend</span>
-                                <button class="note-card__menu" type="button" aria-label="More options">
-                                    <img src="Icons/saved-notes/div2/dots.svg" alt="">
-                                </button>
-                            </div>
-                            <h2 class="note-card__title">JavaScript Async/Await</h2>
-                            <p class="note-card__text">Understand asynchronous code and how to work with promises.</p>
-                        </div>
-                        <div class="note-card__footer">
-                            <span class="note-card__date">
-                                <img src="Icons/saved-notes/div2/when-save.svg" alt="">
-                                Saved on Oct 08, 2026
-                            </span>
-                            <a class="note-card__open" href="note-detail.php">
-                                Open note
-                                <img src="icons/chat-interface/div4/sarrow.svg" alt="">
-                            </a>
-                        </div>
-                    </article>
+                                <div class="note-card__body">
+                                    <div class="note-card__top">
+
+                                        <span class="tag">
+                                            Saved note
+                                        </span>
+
+                                        <details class="note-dropdown">
+
+                                            <summary
+                                                class="note-dropdown__trigger"
+                                                aria-label="Note options"
+                                                title="Note options">
+                                                <span aria-hidden="true">•••</span>
+                                            </summary>
+
+                                            <div class="note-dropdown__menu">
+
+                                                <button
+                                                    type="button"
+                                                    class="note-dropdown__delete"
+                                                    data-action="delete-note"
+                                                    data-note-id="<?= (int) $note['id'] ?>">
+                                                    <span>Delete</span>
+                                                </button>
+
+                                            </div>
+
+                                        </details>
+                                    </div>
+
+                                    <h3 class="note-card__title">
+                                        <?= htmlspecialchars(
+                                            $note['title'],
+                                            ENT_QUOTES,
+                                            'UTF-8'
+                                        ) ?>
+                                    </h3>
+
+                                    <?php
+                                    $noteContent = json_decode($note['content'], true);
+
+                                    $noteText = (
+                                        is_array($noteContent) &&
+                                        isset($noteContent['text']) &&
+                                        is_string($noteContent['text'])
+                                    )
+                                        ? $noteContent['text']
+                                        : '';
+
+                                    $lines = preg_split('/\R/', trim($noteText));
+
+                                    $paragraphLines = [];
+                                    $started = false;
+
+                                    foreach ($lines as $line) {
+                                        $line = trim($line);
+
+                                        // Skip empty lines before the paragraph.
+                                        if ($line === '') {
+                                            if ($started) {
+                                                break;
+                                            }
+
+                                            continue;
+                                        }
+
+                                        // Skip Markdown headings.
+                                        if (
+                                            preg_match('/^#{1,6}\s+/', $line) ||
+                                            preg_match('/^([-*_])\1{2,}\s*$/', $line)
+                                        ) {
+                                            if ($started) {
+                                                break;
+                                            }
+
+                                            continue;
+                                        }
+
+                                        // Skip a heading written entirely in bold.
+                                        if (preg_match('/^\*\*[^*]+\*\*:?\s*$/', $line)) {
+                                            if ($started) {
+                                                break;
+                                            }
+
+                                            continue;
+                                        }
+
+                                        $started = true;
+                                        $paragraphLines[] = $line;
+                                    }
+
+                                    // Join wrapped lines into one paragraph.
+                                    $preview = implode(' ', $paragraphLines);
+
+                                    // Display link text without its URL.
+                                    $preview = preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', $preview);
+
+                                    // Remove HTML tags.
+                                    $preview = strip_tags($preview);
+
+                                    // Remove Markdown formatting symbols.
+                                    $preview = str_replace(
+                                        ['**', '__', '~~', '`'],
+                                        '',
+                                        $preview
+                                    );
+
+                                    $preview = preg_replace('/(?<!\w)[*_]|[*_](?!\w)/u', '', $preview);
+
+                                    // Remove unnecessary spaces.
+                                    $preview = preg_replace('/\s+/u', ' ', $preview);
+
+                                    $preview = trim($preview);
+
+                                    // Limit the preview to 180 characters.
+                                    $preview = mb_substr($preview, 0, 180, 'UTF-8');
+                                    ?>
+
+                                    <p class="note-card__text">
+                                        <?= htmlspecialchars($preview, ENT_QUOTES, 'UTF-8') ?>
+                                    </p>
+
+                                    <div class="note-card__footer">
+
+                                        <span class="note-card__date">
+                                            <img src="Icons/saved-notes/div2/when-save.svg" alt="">
+                                            Saved on
+                                            <?= htmlspecialchars(
+                                                date('M j, Y', strtotime($note['created_at'])),
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ) ?>
+                                        </span>
+
+                                        <a class="note-card__open"
+                                            href="note-detail.php?id=<?= (int) $note['id'] ?>">
+                                            Open note
+
+                                        </a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        <?php endforeach; ?>
+
+                    <?php endif; ?>
 
                 </section>
 
@@ -270,5 +338,9 @@ require_once __DIR__ . '/includes/auth-check.php';
             </main>
         </div>
     </div>
+
+    <script src="js/notes.js"></script>
+
 </body>
+
 </html>
