@@ -6,6 +6,6 @@ if (empty($_SESSION['user_id'])) {
 
     $_SESSION['auth_error'] = 'Please log in to access this page.';
 
-    header('Location: /ai-assitant/login.php');
+    header('Location: /Ai-assistant/login.php');
     exit;
 }

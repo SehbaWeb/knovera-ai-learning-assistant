@@ -28,8 +28,7 @@
                     <input
                         type="hidden"
                         name="csrf_token"
-                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"
-                    >
+                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
                     <button type="submit" class="profile-dropdown__logout">
                         <img src="icons/search-bar/logout.svg" alt="">
