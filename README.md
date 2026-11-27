@@ -1,16 +1,20 @@
 # Knovera - AI Learning Assistant
 
-Knovera is an AI learning assistant that helps students understand any topic through clear, structured explanations from Google Gemini.
-
-Students can keep their conversations, save useful answers as personal study notes, and come back to them anytime.
+# About
+Knovera is an AI learning assistant that helps students understand any topic through clear, structured explanations from AI. Students can keep their conversations, save useful answers as personal study notes, and come back to them anytime.
 
 ## Demo
-Watch the demo video: [Click here to watch](PASTE-YOUR-VIDEO-LINK)
+Watch the demo video: [Click here to watch](https://github.com/user-attachments/assets/df259032-13a9-4eb4-8de6-e76a533b1764)
 
 ## Screenshots
-![Chat](screenshots/03-chat.png)
-![Chat Conversation](screenshots/04-chat-thread.png)
-![Saved Notes](screenshots/05-saved-notes.png)
+### Chat Page
+![Chat](screenshots/Chat.png)
+### Chat-thread Page
+![Chat Conversation](screenshots/chat-thread.png)
+### Saved Notes Page
+![Saved Notes](screenshots/Notes.png)
+### Quizzes Page
+![quizzes](screenshots/Quizzes.png)
 
 ## Features
 - Sign up, log in and log out with session-based authentication
@@ -44,3 +48,6 @@ Watch the demo video: [Click here to watch](PASTE-YOUR-VIDEO-LINK)
 4. Copy the example config files (`config.example.php`, `api-config.example.php`) to `config.php` and `api-config.php`.
 5. Add your database details and your Google Gemini API key to them.
 6. Visit `http://localhost/Ai-assistant/` in your browser.
+   
+## THANK YOU
+Thank you for viewing my project! Feel free to reach out if you have any questions or feedback.
