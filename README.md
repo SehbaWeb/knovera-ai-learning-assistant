@@ -48,6 +48,7 @@ Watch the demo video: [Click here to watch](https://github.com/user-attachments/
 ## How to Run
 1. Install [XAMPP](https://www.apachefriends.org) and start Apache and MySQL.
 2. Copy this project folder into `C:\xampp\htdocs\`.
+   
 3.In phpMyAdmin, create a database named `knovera`.
 4. Copy the example config files (`config.example.php`, `api-config.example.php`) to `config.php` and `api-config.php`.
 5. Add your database details and your Google Gemini API key to them.
