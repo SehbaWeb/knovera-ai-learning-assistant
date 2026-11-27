@@ -47,16 +47,11 @@ Knovera is an AI learning assistant that helps students understand any topic thr
 
 ## How to Run
 1. Install [XAMPP](https://www.apachefriends.org) and start Apache and MySQL.
-
-3. Copy this project folder into `C:\xampp\htdocs\`.
-
-3.In phpMyAdmin, create a database named `knovera`.
-
-4. Copy the example config files (`config.example.php`, `api-config.example.php`) to `config.php` and `api-config.php`.
-
-6. Add your database details and your Google Gemini API key to them.
-
-8. Visit `http://localhost/Ai-assistant/` in your browser.
+2. Copy this project folder into `C:\xampp\htdocs\`.
+3. In phpMyAdmin, create a database named `knovera`.
+4. Copy the example config files (`config.example.php` and `api-config.example.php`) to `config.php` and `api-config.php`.
+5. Add your database details and your Google Gemini API key to them.
+6. Visit `http://localhost/Ai-assistant/` in your browser.
    
 ## THANK YOU
 Thank you for viewing my project! Feel free to reach out if you have any questions or feedback.
