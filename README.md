@@ -1,6 +1,6 @@
 # Knovera - AI Learning Assistant
 
-# About
+## About
 Knovera is an AI learning assistant that helps students understand any topic through clear, structured explanations from AI. Students can keep their conversations, save useful answers as personal study notes, and come back to them anytime.
 
 ## Demo
@@ -27,9 +27,13 @@ Watch the demo video: [Click here to watch](https://github.com/user-attachments/
 
 ## Tech Stack
 **Frontend:** HTML5 and JavaScript
+
 **Styling:** CSS3 
+
 **Backend:** PHP 8.2 and MySQL
+
 **AI model:** Google Gemini API
+
 **Server:** XAMPP
 
 ## Security
